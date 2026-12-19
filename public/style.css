@@ -264,9 +264,15 @@ button{
         rotate: 0deg;
     }
 
+    .cardwindow{
+        max-width: 100%;
+    }
+
     .card{
-        width: 97vw;
+        width: min(97vw, 100%);
+        max-width: 100%;
         min-height: 97vw;
+        box-sizing: border-box;
     }
 
     #counter{

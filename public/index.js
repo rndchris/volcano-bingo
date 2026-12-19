@@ -4,22 +4,22 @@ var siteVEI = document.querySelector("#count");
 var indicator = document.querySelector("#indicator");
 
 var soundpaths = [
-    "./assets/audio/dante-sing.aac",
-    "./assets/audio/dante-mountain-blowing-up.aac",
-    "./assets/audio/terror-peak-evacuation.aac",
-    "./assets/audio/terror-peak-get-off-mountain.aac",
-    "./assets/audio/terror-peak-puff.aac",
-    "./assets/audio/terror-peak-not-an-earthquake.aac",
-    "./assets/audio/terror-peak-danger.aac",
-    "./assets/audio/vfom-feel-it.aac",
-    "./assets/audio/vfom-imminent-eruption.aac",
-    "./assets/audio/supervolcano-vei8.aac",
-    "./assets/audio/supervolcano-panic.aac",
-    "./assets/audio/supervolcano-eruption.aac",
-    "./assets/audio/supereruption-swelling.aac",
-    "./assets/audio/supereruption-yellowstone.aac",
-    "./assets/audio/supereruption-geyser.aac",
-    "./assets/audio/supereruption-get-out.aac",
+    "/assets/audio/dante-sing.aac",
+    "/assets/audio/dante-mountain-blowing-up.aac",
+    "/assets/audio/terror-peak-evacuation.aac",
+    "/assets/audio/terror-peak-get-off-mountain.aac",
+    "/assets/audio/terror-peak-puff.aac",
+    "/assets/audio/terror-peak-not-an-earthquake.aac",
+    "/assets/audio/terror-peak-danger.aac",
+    "/assets/audio/vfom-feel-it.aac",
+    "/assets/audio/vfom-imminent-eruption.aac",
+    "/assets/audio/supervolcano-vei8.aac",
+    "/assets/audio/supervolcano-panic.aac",
+    "/assets/audio/supervolcano-eruption.aac",
+    "/assets/audio/supereruption-swelling.aac",
+    "/assets/audio/supereruption-yellowstone.aac",
+    "/assets/audio/supereruption-geyser.aac",
+    "/assets/audio/supereruption-get-out.aac",
 ]
 
 function eruptionSound(){
@@ -32,7 +32,7 @@ function eruptionSound(){
 
 function swapSound(){
     if (document.querySelector("#mute").innerHTML === "Turn Sound Off"){
-        var audio = new Audio("./assets/audio/ow-my-ankle.mp3");
+        var audio = new Audio("/assets/audio/ow-my-ankle.mp3");
         audio.play();
     }
 }
@@ -78,10 +78,20 @@ for (var i = 0; i<square.length; i++){
         event.preventDefault()
         if (this.classList.contains("header") || this.classList.contains("free") || this.classList.contains("selected")){return false;}
         if (replaceCounter < replaceLimit){
-            swapSound();
-            this.innerHTML = await newTrope();
-            replaceCounter++
-            document.querySelector("#swapCounter").innerHTML = replaceLimit - replaceCounter;
+            try {
+                const replacement = await newTrope();
+                if (!replacement){
+                    alert("Could not find a unique replacement trope. Please try again.");
+                    return false;
+                }
+                swapSound();
+                this.textContent = replacement;
+                replaceCounter++
+                document.querySelector("#swapCounter").innerHTML = replaceLimit - replaceCounter;
+            } catch (err) {
+                console.error("Failed to swap trope:", err);
+                alert("Could not fetch a new trope right now. Please try again.");
+            }
         } else {
             alert("Uh oh, you've run out of replacements!")
         }
@@ -273,23 +283,27 @@ function toggleText(button, text1, text2){
 }
 
 async function getTrope(){
-    const trope = await fetch("/api/trope");
-    return trope.json();
+    const response = await fetch("/api/trope");
+    if (!response.ok){
+        throw new Error("HTTP " + response.status);
+    }
+    return response.json();
 }
 
 async function newTrope(){
-    let trope;
-    do {
-        trope = await getTrope();
-        console.log(trope);
+    const maxAttempts = 25;
+    for (let attempt = 0; attempt < maxAttempts; attempt++){
+        const trope = await getTrope();
+        if (typeof trope === "string" && trope.length > 0 && isTropeUnique(trope)){
+            return trope;
+        }
     }
-    while (!isTropeUnique(trope));
-    return trope;
+    return null;
 }
 
 function isTropeUnique(trope){
     for (var i = 0; i<square.length; i++){
-        if (square[i].innerHTML == trope){
+        if (square[i].textContent === trope){
             return false;
         }
     }
