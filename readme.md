@@ -40,6 +40,8 @@ If you'd like to run or customize your own Volcano Bingo server.
 
 ## Configuration Options
 - Edit the tropes.txt file to add/remove tropes that appear on cards.
+- Set the optional `SITE_URL` environment variable (for example, `SITE_URL=https://volcanobingo.example.com`) to control the canonical URLs, Open Graph metadata, `robots.txt` sitemap URL, and `sitemap.xml` entries. When unset, URLs fall back to the incoming request's protocol and host.
+- Set the optional `REPLACE_LIMIT` environment variable (integer `0–24`, defaults to `3`) to control how many trope squares each player can swap per card.
 
 ## Tropes
 There are two trope lists within the repository.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Erupt Volcano Bingo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="lava" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#57534e"/>
+      <stop offset="100%" stop-color="#292524"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Plume & lava burst -->
+  <path d="M32 24 C29 16, 22 14, 21 10 C25 11, 29 14, 32 18 C35 14, 39 11, 43 10 C42 14, 35 16, 32 24 Z" fill="url(#lava)"/>
+  <circle cx="32" cy="11" r="3" fill="#fde047"/>
+  <circle cx="23" cy="17" r="2" fill="#fb923c"/>
+  <circle cx="41" cy="17" r="2" fill="#fb923c"/>
+  <!-- Volcano mountain -->
+  <path d="M8 54 L25 24 L39 24 L56 54 Z" fill="url(#cone)"/>
+  <!-- Glowing crater and lava streams -->
+  <path d="M25 24 L39 24 L37 31 L34 28 L31 37 L28 29 L26 32 Z" fill="url(#lava)"/>
+  <path d="M25 24 Q32 27 39 24 Q32 21 25 24 Z" fill="#fef08a"/>
+</svg>

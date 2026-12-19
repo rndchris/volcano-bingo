@@ -3,116 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erupt: Volcano Bingo</title>
-    <link rel="stylesheet" href="./style.css">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#b91c1c">
+    <link rel="canonical" href="<%= seo.canonicalUrl %>">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<%= seo.siteName %>">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonicalUrl %>">
+    <meta property="og:image" content="<%= seo.ogImageUrl %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Erupt: Volcano Disaster Movie Bingo — Free Interactive Bingo Game">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:description" content="<%= seo.description %>">
+    <meta name="twitter:image" content="<%= seo.ogImageUrl %>">
+    <meta name="twitter:image:alt" content="Erupt: Volcano Disaster Movie Bingo — Free Interactive Bingo Game">
+
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json"><%- seo.jsonLd %></script>
 </head>
 <body>
-    <div class="cardbox">
-        
-        <div id="banner">
-            <h1>ERUPT!</h1>
-            <h2>Volcano Disaster Movie Bingo</h2>
-        </div>
+    <main>
+        <div class="cardbox">
+            
+            <header id="banner">
+                <h1>ERUPT!</h1>
+                <h2>Volcano Disaster Movie Bingo</h2>
+            </header>
 
-        <div class="cardwindow">
-            <div class="suggestions hidden">
-                <h3>Movie Suggestions</h3>
-                <ul>
-                    <li>Dante's Peak (2007)</li>
-                    <li>When Time Ran Out (1980)</li>
-                    <li>Volcano: Fire on the Mountain (1997)</li>
-                    <li>Supervolcano (2003)</li>
-                    <li>Eruption (2009)</li>
-                    <li>Skyfire (2021)</li>
-                    <li>Super Eruption (2011)</li>
-                    <li>Destruction: LA</li>
-                    <li>Miami Magma</li>
-                    <li>Volcano: Disaster Zone in New York</li>
-                    <li>Volcano (1997)</li>
-                </ul>
-                <button onclick="toggleMovies()">Go Back</button>
-            </div>
-            <div class="rules hidden">
-                <h3>Rules</h3>
+            <div class="cardwindow">
+                <div class="suggestions hidden">
+                    <h3>Movie Suggestions</h3>
+                    <ul>
+                        <% seo.movies.forEach(function(movie) { %>
+                        <li><%= movie %></li>
+                        <% }); %>
+                    </ul>
+                    <button onclick="toggleMovies()">Go Back</button>
+                </div>
+                <div class="rules hidden">
+                    <h3>Rules</h3>
                     <ol>
                         <li>Pick any volcano disaster movie, for suggestions check out <button onclick="toggleMovies()">Movie Suggestions</button></li>
                         <li>Have everyone in your group playing open this site on their phone/computer.</li>
-                        <li>Click on a squares as the tropes occur in the movie.</li>
-                        <ul>
-                            <li>Share the trope with the group as it occurs</li>
-                            <li>Unsure if an event counts? Ask the other players if the event is "close enough" to count.</li>
-                            <li>Each trope checked raises your eruption column height.</li>
-                        </ul>
-                        <li>Don't like your card? Right click a square to swap out a trope with a new one (or right click if using mobile). You may only swap squares a limited number of times per card.</li>
-                        <li>Yell "Eruption" when every square in a row, column, diagonal, or four corners is highlighted.</li>
-                        <ul>
-                            <li>Pause the movie and share each of the squares you've checked.</li>
-                            <li>Each eruption raises your explosivity index (VEI) by 1 point.</li>
-                        </ul>
-                        <li>The player with the highest explosivity index (VEI) at the end of the movie wins.</li>
-                        <ul>
-                            <li>For matching VEI scores, the highest eruption column height wins.</li>
-                        </ul>
+                        <li>Click on squares as the tropes occur in the movie.
+                            <ul>
+                                <li>Share the trope with the group as it occurs</li>
+                                <li>Unsure if an event counts? Ask the other players if the event is "close enough" to count.</li>
+                                <li>Each trope checked raises your eruption column height.</li>
+                            </ul>
+                        </li>
+                        <li>Don't like your card? Right click a square to swap out a trope with a new one (or long-press if using mobile). You may only swap squares a limited number of times per card.</li>
+                        <li>Yell "Eruption" when every square in a row, column, diagonal, or four corners is highlighted.
+                            <ul>
+                                <li>Pause the movie and share each of the squares you've checked.</li>
+                                <li>Each eruption raises your explosivity index (VEI) by 1 point.</li>
+                            </ul>
+                        </li>
+                        <li>The player with the highest explosivity index (VEI) at the end of the movie wins.
+                            <ul>
+                                <li>For matching VEI scores, the highest eruption column height wins.</li>
+                            </ul>
+                        </li>
                     </ol>
-                <h4>Refreshing the page generates a new bingo card. Bingo cards are randomly generated.</h4>
-                <button onclick="showRules()">Go Back</button>
+                    <h4>Refreshing the page generates a new bingo card. Bingo cards are randomly generated.</h4>
+                    <button onclick="showRules()">Go Back</button>
+                </div>
+                <div class="card" aria-label="Volcano disaster movie bingo card">
+                    <div class="square header">E</div>
+                    <div class="square header">R</div>
+                    <div class="square header">U</div>
+                    <div class="square header">P</div>
+                    <div class="square header">T</div>
+                    <div class="square e row1 corner diagonal1"><%= trope[0] %></div>
+                    <div class="square r row1"><%= trope[1] %></div>
+                    <div class="square u row1"><%= trope[2] %></div>
+                    <div class="square p row1"><%= trope[3] %></div>
+                    <div class="square t row1 corner diagonal2"><%= trope[4] %></div>
+                    <div class="square e row2"><%= trope[5] %></div>
+                    <div class="square r row2 diagonal1"><%= trope[6] %></div>
+                    <div class="square u row2"><%= trope[7] %></div>
+                    <div class="square p row2 diagonal2"><%= trope[8] %></div>
+                    <div class="square t row2"><%= trope[9] %></div>
+                    <div class="square e row3"><%= trope[10] %></div>
+                    <div class="square r row3"><%= trope[11] %></div>
+                    <div class="square free u row3 diagonal1 diagonal2">Volcano Erupts</div>
+                    <div class="square p row3"><%= trope[12] %></div>
+                    <div class="square t row3"><%= trope[13] %></div>
+                    <div class="square e row4"><%= trope[14] %></div>
+                    <div class="square r row4 diagonal2"><%= trope[15] %></div>
+                    <div class="square u row4"><%= trope[16] %></div>
+                    <div class="square p row4 diagonal1"><%= trope[17] %></div>
+                    <div class="square t row4"><%= trope[18] %></div>
+                    <div class="square e row5 corner diagonal2"><%= trope[19] %></div>
+                    <div class="square r row5"><%= trope[20] %></div>
+                    <div class="square u row5"><%= trope[21] %></div>
+                    <div class="square p row5"><%= trope[22] %></div>
+                    <div class="square t row5 corner diagonal1"><%= trope[23] %></div>
+                </div>
+                <div id="controls">
+                    <button onclick="clearSelected()">Clear Selected</button>
+                    <button id="darkMode" onclick="toggleDarkMode()">Dark Mode</button>
+                    <button id="bigMode" onclick="toggleBigMode()">Big Mode</button>
+                    <button id="mute" onclick="toggleMute()">Turn Sound Off</button>
+                    <button onclick="newCard()">New Bingo Card</button>
+                    <button onclick="showRules()" class="rulesControl">Rules</button>
+                    <button id="hideButtons" onclick="hideButtons()" class="controlsRule">Minimize Controls</button>
+                </div>
             </div>
-            <div class="card">
-                <div class="square header">E</div>
-                <div class="square header">R</div>
-                <div class="square header">U</div>
-                <div class="square header">P</div>
-                <div class="square header">T</div>
-                <div class="square e row1 corner diagonal1"><%= trope[0] %></div>
-                <div class="square r row1"><%= trope[1] %></div>
-                <div class="square u row1"><%= trope[2] %></div>
-                <div class="square p row1"><%= trope[3] %></div>
-                <div class="square t row1 corner diagonal2"><%= trope[4] %></div>
-                <div class="square e row2"><%= trope[5] %></div>
-                <div class="square r row2 diagonal1"><%= trope[6] %></div>
-                <div class="square u row2"><%= trope[7] %></div>
-                <div class="square p row2 diagonal2"><%= trope[8] %></div>
-                <div class="square t row2"><%= trope[9] %></div>
-                <div class="square e row3"><%= trope[10] %></div>
-                <div class="square r row3"><%= trope[11] %></div>
-                <div class="square free u row3 diagonal1 diagonal2">Volcano Erupts</div>
-                <div class="square p row3"><%= trope[12] %></div>
-                <div class="square t row3"><%= trope[13] %></div>
-                <div class="square e row4"><%= trope[14] %></div>
-                <div class="square r row4 diagonal2"><%= trope[15] %></div>
-                <div class="square u row4"><%= trope[16] %></div>
-                <div class="square p row4 diagonal1"><%= trope[17] %></div>
-                <div class="square t row4"><%= trope[18] %></div>
-                <div class="square e row5 corner diagonal2"><%= trope[19] %></div>
-                <div class="square r row5"><%= trope[20] %></div>
-                <div class="square u row5"><%= trope[21] %></div>
-                <div class="square p row5"><%= trope[22] %></div>
-                <div class="square t row5 corner diagonal1"><%= trope[23] %></div>
-            </div>
-            <div id="controls">
-                <button onclick="clearSelected()">Clear Selected</button>
-                <button id="darkMode" onclick="toggleDarkMode()">Dark Mode</button>
-                <button id="bigMode" onclick="toggleBigMode()">Big Mode</button>
-                <button id="mute" onclick="toggleMute()">Turn Sound Off</button>
-                <button onclick="newCard()">New Bingo Card</button>
-                <button onclick="showRules()" class="rulesControl">Rules</button>
-                <button id="hideButtons" onclick="hideButtons()" class="controlsRule">Minimize Controls</button>
-            </div>
-        </div>
 
-        <div id="counter" class="counter">
-            <div>Eruption Level</div>
-            <div id="count">None</div>
-            <div>Eruption Column</div>
-            <div id="eruption-column-height">None</div>
-            <div>Eruption Type</div>
-            <div id="indicator">Dormant</div>
-            <br/>
-            <div>Swaps Remaining</div>
-            <div id="swapCounter"></div>
+            <aside id="counter" class="counter" aria-label="Volcanic Explosivity Index score tracker">
+                <div>Eruption Level</div>
+                <div id="count">None</div>
+                <div>Eruption Column</div>
+                <div id="eruption-column-height">None</div>
+                <div>Eruption Type</div>
+                <div id="indicator">Dormant</div>
+                <br/>
+                <div>Swaps Remaining</div>
+                <div id="swapCounter"></div>
+            </aside>
         </div>
-    </div>
+    </main>
+
     <script>var replaceLimit = <%= replaceLimit %>; </script>
-    <script src="./index.js"></script>
+    <script src="/index.js"></script>
 </body>
 </html>

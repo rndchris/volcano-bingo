@@ -7,6 +7,10 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
+      # Optional: Set your public canonical origin for SEO tags, robots.txt, and sitemap.xml
+      # - SITE_URL=https://volcanobingo.example.com
+      # Optional: Max trope swaps per card (integer 0-24, defaults to 3)
+      # - REPLACE_LIMIT=3
     volumes:
       - ./:/home/node/app
     ports:
